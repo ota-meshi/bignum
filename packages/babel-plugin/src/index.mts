@@ -1,5 +1,6 @@
 import { declare } from "@babel/helper-plugin-utils";
 import type { NodePath } from "@babel/traverse";
+import type { Program } from "@babel/types";
 import {
   TemplateContext,
   transformTemplate,
@@ -16,7 +17,7 @@ export default declare((api) => {
     name: "@bignum/babel-plugin",
 
     visitor: {
-      Program(progPath) {
+      Program(progPath: NodePath<Program>) {
         const templateContext = new TemplateContext(progPath);
         const templateLightContext = new TemplateLightContext(progPath);
 
