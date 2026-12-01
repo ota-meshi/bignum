@@ -1,6 +1,6 @@
 {
   "name": "@bignum/template-light",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Write formulas with template literals.",
   "type": "module",
   "main": "lib/index.js",

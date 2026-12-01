@@ -1,5 +1,19 @@
 # @bignum/babel-plugin
 
+## 4.0.0
+
+### Major Changes
+
+- Require Babel 8 and drop support for Babel 7. ([#173](https://github.com/ota-meshi/bignum/pull/173))
+
+- Drop support for Node.js versions earlier than 22. ([#186](https://github.com/ota-meshi/bignum/pull/186))
+
+### Patch Changes
+
+- Updated dependencies [[`f86990d`](https://github.com/ota-meshi/bignum/commit/f86990d1ef94bb625c72a98ff73dee2d1f538b3e)]:
+  - @bignum/template@3.0.0
+  - @bignum/template-compiler@3.0.0
+
 ## 3.1.0
 
 ### Minor Changes

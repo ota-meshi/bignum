@@ -1,5 +1,18 @@
 # @bignum/template
 
+## 3.0.0
+
+### Major Changes
+
+- Drop support for Node.js versions earlier than 22. ([#186](https://github.com/ota-meshi/bignum/pull/186))
+
+### Patch Changes
+
+- Updated dependencies [[`f86990d`](https://github.com/ota-meshi/bignum/commit/f86990d1ef94bb625c72a98ff73dee2d1f538b3e)]:
+  - @bignum/core@3.0.0
+  - @bignum/shared@3.0.0
+  - @bignum/template-compiler@3.0.0
+
 ## 2.0.0
 
 ### Major Changes
