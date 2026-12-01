@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x, 22.x, lts/*]
+        node-version: [22.x, 24.x, lts/*]
     steps:
       - uses: actions/checkout@v7
       - name: Use Node.js for build
@@ -43,14 +43,4 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: Test
-        if: matrix.node-version != '20.x'
         run: npm run test:packages
-      - name: Test packages supporting Node.js 20
-        if: matrix.node-version == '20.x'
-        run: >-
-          npm run test --if-present
-          --workspace=@bignum/core
-          --workspace=@bignum/shared
-          --workspace=@bignum/template-compiler
-          --workspace=@bignum/template
-          --workspace=@bignum/template-light
