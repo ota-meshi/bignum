@@ -17,8 +17,6 @@ Babel plugin that replaces tagged template literals with BigNum expressions.
 
 ## 💿 Installation
 
-Requires Babel 8 and Node.js `^22.18.0 || >=24.11.0`.
-
 ```bash
 npm install -D @bignum/babel-plugin
 npm install @bignum/template
