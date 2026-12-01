@@ -13,7 +13,7 @@ export default defineConfig([
     fixedExtension: false,
     format: ["esm", "cjs"],
     outDir: "lib",
-    target: "node20",
+    target: "node22",
   },
   ...Object.entries({
     "template-compiler": "../template-compiler/src/index.mts",
@@ -26,7 +26,7 @@ export default defineConfig([
       fixedExtension: false,
       format: ["esm" as Format],
       outDir: "temp",
-      target: "node20" as const,
+      target: "node22" as const,
       minify: Boolean(key.includes(".min")),
       alias: {
         "@bignum/shared": path.resolve(__dirname, "../shared/src/index.mts"),

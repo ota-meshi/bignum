@@ -53,7 +53,7 @@ describe("@bignum/babel-plugin Babel 8 compatibility", () => {
   });
 });
 
-/** Install the Babel 8 dependency isolated from the Node 20 workspace. */
+/** Install Babel 8 alongside the workspace's Babel 7 test dependency. */
 function installBabel8(): void {
   const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
   const result = spawnSync(npmCommand, ["ci", "--ignore-scripts"], {
