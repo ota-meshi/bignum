@@ -7,5 +7,5 @@ export default defineConfig({
   fixedExtension: false,
   format: ["esm", "cjs"],
   outDir: "lib",
-  target: "node20",
+  target: "node22",
 });
