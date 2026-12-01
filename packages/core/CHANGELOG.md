@@ -1,5 +1,11 @@
 # @bignum/core
 
+## 3.0.0
+
+### Major Changes
+
+- Drop support for Node.js versions earlier than 22. ([#186](https://github.com/ota-meshi/bignum/pull/186))
+
 ## 2.0.0
 
 ### Major Changes
