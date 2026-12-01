@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { transformSync } from "@babel/core";
@@ -45,6 +46,27 @@ describe("@bignum/babel-plugin", () => {
       });
     }
   }
+
+  it("transforms a template with both public entry points", async () => {
+    const { default: esmPlugin } = await import("@bignum/babel-plugin");
+    const cjsPlugin = createRequire(import.meta.url)("@bignum/babel-plugin");
+    const code = fs.readFileSync(
+      path.join(FIXTURES_ROOT, "test/simple-input.mjs"),
+      "utf8",
+    );
+    const expected = fs.readFileSync(
+      path.join(FIXTURES_ROOT, "test/simple-output.mjs"),
+      "utf8",
+    );
+
+    for (const [entry, plugin] of [
+      ["ESM", esmPlugin],
+      ["CommonJS", cjsPlugin],
+    ] as const) {
+      const output = transformSync(code, { plugins: [plugin] });
+      assert.strictEqual(output?.code, expected, `${entry} entry point`);
+    }
+  });
 
   describe("canonical integer literal emission", () => {
     for (const [literal, expected] of [

@@ -26,7 +26,7 @@ export default function bignumBabelPlugin(
   _options?: unknown,
   _dirname?: string,
 ): BignumBabelPlugin {
-  api.assertVersion("^7.0.0 || ^8.0.0");
+  api.assertVersion("^8.0.0");
 
   return {
     name: "@bignum/babel-plugin",

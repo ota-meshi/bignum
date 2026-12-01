@@ -62,7 +62,7 @@
   },
   "homepage": "https://github.com/ota-meshi/bignum/tree/main/packages/babel-plugin#readme",
   "devDependencies": {
-    "@babel/core": "^7.26.7",
+    "@babel/core": "^8.0.0",
     "@bignum/template-light": "^2.0.0"
   },
   "dependencies": {
@@ -71,7 +71,7 @@
     "@bignum/template-compiler": "^2.0.0"
   },
   "peerDependencies": {
-    "@babel/core": "^7.0.0 || ^8.0.0",
+    "@babel/core": "^8.0.0",
     "@bignum/template": "^2.0.0"
   }
 }
