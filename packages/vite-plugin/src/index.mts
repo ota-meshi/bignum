@@ -1,25 +1,19 @@
-import {
-  transformAsync,
-  type ParserOptions,
-  type TransformOptions,
-} from "@babel/core";
+import { transformAsync, type InputOptions } from "@babel/core";
 import bignumBabelPlugin from "@bignum/babel-plugin";
 
+type ParserOptions = NonNullable<InputOptions["parserOpts"]>;
 type BignumParserPlugin = NonNullable<ParserOptions["plugins"]>[number];
 
 export type BignumViteBabelOptions = Omit<
-  TransformOptions,
+  InputOptions,
   | "ast"
   | "babelrc"
   | "configFile"
   | "filename"
-  | "parserOpts"
   | "plugins"
   | "sourceFileName"
   | "sourceMaps"
-> & {
-  parserOpts?: ParserOptions;
-};
+>;
 
 export interface BignumVitePluginOptions {
   babel?: BignumViteBabelOptions;
@@ -108,7 +102,6 @@ function buildParserOptions(
 ): ParserOptions {
   const plugins = [...(parserOpts?.plugins ?? [])];
 
-  addParserPlugin(plugins, "importAttributes");
   if (isJSXRequest(id)) {
     addParserPlugin(plugins, "jsx");
   }

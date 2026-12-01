@@ -1,5 +1,5 @@
-import { declare } from "@babel/helper-plugin-utils";
-import type { NodePath } from "@babel/traverse";
+import type { NodePath } from "@babel/core";
+import type { Program } from "@babel/types";
 import {
   TemplateContext,
   transformTemplate,
@@ -9,8 +9,24 @@ import {
   transformTemplateLight,
 } from "./transformers/template-light.mts";
 
-export default declare((api) => {
-  api.assertVersion("^7.0.0 || ^8.0.0");
+interface BabelPluginApi {
+  assertVersion(range: string): void;
+}
+
+interface BignumBabelPlugin {
+  name: string;
+  visitor: {
+    Program(progPath: NodePath<Program>): void;
+  };
+}
+
+/** Create the Babel plugin that compiles BigNum tagged templates. */
+export default function bignumBabelPlugin(
+  api: BabelPluginApi,
+  _options?: unknown,
+  _dirname?: string,
+): BignumBabelPlugin {
+  api.assertVersion("^8.0.0");
 
   return {
     name: "@bignum/babel-plugin",
@@ -97,4 +113,4 @@ export default declare((api) => {
       },
     },
   };
-});
+}
